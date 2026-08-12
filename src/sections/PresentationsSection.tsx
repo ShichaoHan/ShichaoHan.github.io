@@ -7,6 +7,16 @@ gsap.registerPlugin(ScrollTrigger);
 
 const presentations = [
   {
+    en: 'KDD 2026 Workshop on AI Data Scientist',
+    zh: 'KDD 2026 AI Data Scientist 工作坊',
+    location: 'Jeju, Korea',
+    date: 'August 2026',
+    dateZh: '2026年8月',
+    link: 'https://usail-hkust.github.io/aidatasci/',
+    linkLabelEn: 'workshop',
+    linkLabelZh: '工作坊',
+  },
+  {
     en: 'Guest Lecturer, "AI for Business Decisions", Purdue University, Mitch Daniels School of Business',
     zh: '客座讲师，"AI for Business Decisions"，普渡大学，米切尔·丹尼尔斯商学院',
     location: 'West Lafayette, IN',
@@ -135,6 +145,26 @@ export default function PresentationsSection() {
               >
                 ({item.location ? `${item.location} · ` : ''}{language === 'en' ? item.date : item.dateZh})
               </span>
+              {'link' in item && item.link && (
+                <span
+                  style={{
+                    fontFamily: "'Source Serif 4', serif",
+                    fontSize: '14px',
+                    marginLeft: '8px',
+                  }}
+                >
+                  [
+                  <a
+                    href={item.link}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: '#3B7A5B', textDecoration: 'underline' }}
+                  >
+                    {language === 'en' ? item.linkLabelEn : item.linkLabelZh}
+                  </a>
+                  ]
+                </span>
+              )}
             </p>
           ))}
         </div>
