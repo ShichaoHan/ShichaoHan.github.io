@@ -82,11 +82,11 @@ const workingPapers: WorkingPaper[] = [
     titleZh: '推荐系统干扰下的处理效应估计：结构化神经网络方法',
     authors: 'Ruohan Zhan, Shichao Han, Yuchen Hu, Zhenling Jiang',
     year: '2024',
-    status: 'Under Review',
-    statusZh: '审稿中',
+    status: 'Major Revision',
+    statusZh: '大幅修改中',
     statusType: 'under-review',
-    note: "Under major revision at Management Science. Extended abstract appeared in ACM EC'24.",
-    noteZh: '在Management Science大幅修改中。扩展摘要发表于ACM EC\'24。',
+    note: "Under major revision at Marketing Science. Extended abstract appeared in ACM EC'24.",
+    noteZh: '在Marketing Science大幅修改中。扩展摘要发表于ACM EC\'24。',
     link: 'https://thearf-org-unified-admin.s3.amazonaws.com/MSI/2025/MSI_Report_25-141.pdf',
   },
   {
@@ -94,11 +94,11 @@ const workingPapers: WorkingPaper[] = [
     titleZh: '通过持续采样增强实验的外部效度',
     authors: 'Chen Wang, Shichao Han, Shan Huang',
     year: '2024',
-    status: 'Under Review',
-    statusZh: '审稿中',
+    status: 'Major Revision',
+    statusZh: '大幅修改中',
     statusType: 'under-review',
-    note: "Extended abstract appeared in ACM EC'24.",
-    noteZh: '扩展摘要发表于ACM EC\'24。',
+    note: "Under major revision at Journal of Marketing Research. Extended abstract appeared in ACM EC'24.",
+    noteZh: '在Journal of Marketing Research大幅修改中。扩展摘要发表于ACM EC\'24。',
     link: 'https://arxiv.org/pdf/2502.18253',
   },
 ];
@@ -115,9 +115,7 @@ function AuthorList({ authors }: { authors: string }) {
   );
 }
 
-function PaperRow({ paper, language }: { paper: Paper; language: string }) {
-  const t = (en: string, zh: string) => (language === 'en' ? en : zh);
-
+function PaperRow({ paper }: { paper: Paper }) {
   return (
     <div style={{ marginBottom: '20px' }}>
       <p style={{ margin: 0, lineHeight: 1.6 }}>
@@ -129,7 +127,7 @@ function PaperRow({ paper, language }: { paper: Paper; language: string }) {
             color: '#2C3E50',
           }}
         >
-          {t(paper.title, paper.titleZh)}
+          {paper.title}
         </span>
         {paper.link && (
           <span
@@ -146,7 +144,7 @@ function PaperRow({ paper, language }: { paper: Paper; language: string }) {
               rel="noopener noreferrer"
               style={{ color: '#3B7A5B', textDecoration: 'underline' }}
             >
-              {t('paper', '链接')}
+              paper
             </a>
             ]
           </span>
@@ -178,9 +176,7 @@ function PaperRow({ paper, language }: { paper: Paper; language: string }) {
   );
 }
 
-function WorkingPaperRow({ paper, language }: { paper: WorkingPaper; language: string }) {
-  const t = (en: string, zh: string) => (language === 'en' ? en : zh);
-
+function WorkingPaperRow({ paper }: { paper: WorkingPaper }) {
   return (
     <div style={{ marginBottom: '20px' }}>
       <p style={{ margin: 0, lineHeight: 1.6 }}>
@@ -192,7 +188,7 @@ function WorkingPaperRow({ paper, language }: { paper: WorkingPaper; language: s
             color: '#2C3E50',
           }}
         >
-          {t(paper.title, paper.titleZh)}
+          {paper.title}
         </span>
         <span
           style={{
@@ -207,7 +203,7 @@ function WorkingPaperRow({ paper, language }: { paper: WorkingPaper; language: s
             color: paper.statusType === 'under-review' ? '#FFFFFF' : '#888888',
           }}
         >
-          {t(paper.status, paper.statusZh)}
+          {paper.status}
         </span>
         {paper.link && (
           <span
@@ -224,7 +220,7 @@ function WorkingPaperRow({ paper, language }: { paper: WorkingPaper; language: s
               rel="noopener noreferrer"
               style={{ color: '#3B7A5B', textDecoration: 'underline' }}
             >
-              {t('paper', '链接')}
+              paper
             </a>
             ]
           </span>
@@ -250,7 +246,7 @@ function WorkingPaperRow({ paper, language }: { paper: WorkingPaper; language: s
           lineHeight: 1.5,
         }}
       >
-        {t(paper.note, paper.noteZh)}
+        {paper.note}
       </p>
     </div>
   );
@@ -349,7 +345,7 @@ export default function ResearchSection() {
 
         <div ref={pubListRef}>
           {publishedPapers.map((paper, i) => (
-            <PaperRow key={i} paper={paper} language={language} />
+            <PaperRow key={i} paper={paper} />
           ))}
         </div>
 
@@ -366,12 +362,12 @@ export default function ResearchSection() {
             marginBottom: '16px',
           }}
         >
-          {t('Working Papers', '工作论文')}
+          {t('Working Papers', '在研论文')}
         </p>
 
         <div ref={wpListRef}>
           {workingPapers.map((paper, i) => (
-            <WorkingPaperRow key={i} paper={paper} language={language} />
+            <WorkingPaperRow key={i} paper={paper} />
           ))}
         </div>
       </div>

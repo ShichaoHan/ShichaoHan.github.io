@@ -68,7 +68,7 @@ const presentations = [
 ];
 
 export default function PresentationsSection() {
-  const { language, t } = useLanguage();
+  const { t } = useLanguage();
   const sectionRef = useRef<HTMLElement>(null);
   const headingRef = useRef<HTMLHeadingElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -133,7 +133,7 @@ export default function PresentationsSection() {
                   color: '#2C3E50',
                 }}
               >
-                {language === 'en' ? item.en : item.zh}
+                {item.en}
               </span>
               <span
                 style={{
@@ -143,7 +143,7 @@ export default function PresentationsSection() {
                   marginLeft: '6px',
                 }}
               >
-                ({item.location ? `${item.location} · ` : ''}{language === 'en' ? item.date : item.dateZh})
+                ({item.location ? `${item.location} · ` : ''}{item.date})
               </span>
               {'link' in item && item.link && (
                 <span
@@ -160,7 +160,7 @@ export default function PresentationsSection() {
                     rel="noopener noreferrer"
                     style={{ color: '#3B7A5B', textDecoration: 'underline' }}
                   >
-                    {language === 'en' ? item.linkLabelEn : item.linkLabelZh}
+                    {item.linkLabelEn}
                   </a>
                   ]
                 </span>
