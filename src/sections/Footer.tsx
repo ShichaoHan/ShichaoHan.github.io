@@ -16,7 +16,7 @@ export default function Footer() {
           color: '#9B9B9B',
         }}
       >
-        {language === 'en' ? '\u00A9 2025 Shichao Han' : '\u00A9 2025 \u97E9\u4E16\u8D85'}
+        {language === 'en' ? '\u00A9 2025 Shichao Han' : '\u00A9 2025 \u97E9\u58EB\u8D85'}
       </p>
     </footer>
   );
