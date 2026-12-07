@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>health-econ-llm-sim | 韩士超</title>
+<style>
+  :root { --ink:#1a2233; --muted:#5b6474; --accent:#b3541e; --line:#e5e1d8; --bg:#faf9f6; }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: "Songti SC","Noto Serif CJK SC","Source Han Serif SC",Georgia,serif;
+         background:var(--bg); color:var(--ink); line-height:1.8; }
+  .wrap { max-width:880px; margin:0 auto; padding:48px 24px 80px; }
+  header { border-bottom:2px solid var(--ink); padding-bottom:24px; margin-bottom:32px; }
+  h1 { font-size:1.9rem; letter-spacing:.02em; }
+  h1 code { font-family:ui-monospace,Menlo,monospace; font-size:1.6rem; }
+  .sub { color:var(--muted); margin-top:10px; font-size:1.02rem; }
+  .links { margin-top:14px; font-size:.95rem; }
+  .links a { color:var(--accent); text-decoration:none; margin-right:18px; border-bottom:1px dotted var(--accent); }
+  h2 { font-size:1.25rem; margin:40px 0 14px; padding-left:12px; border-left:4px solid var(--accent); }
+  p { margin:10px 0; }
+  table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.92rem; background:#fff; }
+  th, td { border:1px solid var(--line); padding:8px 10px; text-align:left; vertical-align:top; }
+  th { background:#f1eee6; }
+  .fig { margin:20px 0; text-align:center; }
+  .fig img { max-width:100%; border:1px solid var(--line); background:#fff; padding:6px; }
+  .fig figcaption { font-size:.85rem; color:var(--muted); margin-top:6px; }
+  .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:720px){ .grid2{grid-template-columns:1fr;} }
+  .note { background:#f1eee6; border:1px solid var(--line); padding:14px 18px; font-size:.92rem; margin:16px 0; }
+  ul { padding-left:22px; } li{ margin:6px 0; }
+  footer { margin-top:56px; padding-top:18px; border-top:1px solid var(--line); color:var(--muted); font-size:.85rem; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1><code>health-econ-llm-sim</code></h1>
+  <p class="sub">基于大语言模型多智能体的卫生经济学仿真平台——先在经典理论与历史实证上"验证已知"，
+  再做 What-if 反事实政策推演与 HTE 异质性受益分析。</p>
+  <div class="links">
+    <a href="https://github.com/ShichaoHan/health-econ-llm-sim">GitHub 仓库</a>
+    <a href="https://shichaohan.github.io/health-econ-llm-sim/">完整文档（README）</a>
+    <a href="https://shichaohan.github.io/health-econ-llm-sim/AGENTS.html">智能体设计总表</a>
+    <a href="https://shichaohan.github.io/health-econ-llm-sim/结果解读.html">结果白话解读</a>
+    <a href="https://shichaohan.github.io/health-econ-llm-sim/OOD案例.html">OOD 可信域案例</a>
+  </div>
+</header>
+
+<h2>研究思路：三阶段闭环</h2>
+<p>直接用 LLM 预测从未实施的新政策容易陷入"幻觉式讲故事"。本项目构建<strong>验证已知 → 推演未知 → 诊断边界</strong>的闭环：
+先让 LLM 硅基智能体（患者、医生、医院院长、药企、医保谈判代表）在 13 项经典理论与历史实证基准上完成校准
+（全部通过），确认其能复现卫生经济学核心机制方向；再开放 What-if 反事实政策推演；
+最后以 OOD 偏差体检划定结论的可信域。原则：<strong>LLM 只做行为决策，费用、预算、赔付一律由确定性规则引擎记账</strong>。</p>
+
+<h2>五个仿真模块与校准结果（13/13 通过）</h2>
+<table>
+  <tr><th>模块</th><th>复现的经典机制（验证已知）</th><th>What-if 推演</th></tr>
+  <tr><td>道德风险与医保待遇</td>
+      <td>斯勒茨基替代效应为正（6.5 vs 4.8）；RAND 弹性：门诊 −0.20 &gt; 住院 −0.06；Wagstaff 悖论：名义报销 70% 但人均自付仅降 6%</td>
+      <td>门诊共济等预算方案：退休慢病职工自付大降、年轻职工相对受损的代际再分配</td></tr>
+  <tr><td>逆向选择与惠民保</td>
+      <td>单交性质（高风险 WTP 为低风险 5 倍）；低风险 100% 被撇脂；死亡螺旋：保费 ×3.2、池中高风险占比 2.4 倍于人群</td>
+      <td>既往症折算 κ=50% 比无条件同赔更可持续：参保率回升、保费稳定</td></tr>
+  <tr><td>DIP 点数法公地博弈</td>
+      <td>设备军备竞赛 100% 收敛囚徒均衡；踏车效应：总点数 ×2.5、前三年点值贬 16%；申康信息公开：Q4 降 23.4%、Q1 涨 2.8%</td>
+      <td>四种补丁排序：机构硬预算锚 &gt; 按人头打包 &gt; 稽核重罚 &gt; 边际点值递减</td></tr>
+  <tr><td>分级诊疗与薪酬反腐</td>
+      <td>Acton 时间价格三推论；Nagin"查处确定性 &gt; 罚金严厉性"（68% vs 76%）；多任务挤出（2.4 vs 6.2）</td>
+      <td>固定薪酬占比 ω 倒 U：纯固定端推诿重症飙至 76%，中间区间最稳健</td></tr>
+  <tr><td>药品市场（课程论文核心）</td>
+      <td>纳什议价 5 项检验过 4（含沉没成本无关性、SMA 双药排序）；仿制药悖论：原研逆势涨至 123；FDA 降幅阶梯 ρ=0.80</td>
+      <td>参考支付标准使换仿制率 36%→72%；窄治疗窗×低收入为最脆弱亚群</td></tr>
+</table>
+
+<h2>代表性结果图</h2>
+<div class="grid2">
+  <figure class="fig"><img src="assets/fig11_slutsky.png" alt="斯勒茨基分解" /><figcaption>斯勒茨基分解：替代效应 = 保险臂 − 现金臂</figcaption></figure>
+  <figure class="fig"><img src="assets/fig22_spiral.png" alt="死亡螺旋" /><figcaption>死亡螺旋：健康人退保 → 池子恶化 → 保费飙升</figcaption></figure>
+  <figure class="fig"><img src="assets/fig32_treadmill.png" alt="踏车效应" /><figcaption>DIP 踏车效应：总点数膨胀、点值持续贬值</figcaption></figure>
+  <figure class="fig"><img src="assets/fig52_generic.png" alt="仿制药悖论" /><figcaption>仿制药悖论与 FDA 竞争者数量-降幅阶梯</figcaption></figure>
+</div>
+
+<h2>方法边界</h2>
+<div class="note">
+所有仿真结论属于<strong>政策假说生成与机制排序预筛</strong>：LLM 智能体存在道德美化、风险厌恶偏弱、提示词敏感等已知偏差
+（详见 OOD 案例文档），已通过真实财务压力画像、第三人称决策框架部分校正。
+真实世界的政策净效应仍须依靠 Bunching / DID 与真实医保结算、病案首页数据的因果评估裁决。
+</div>
+
+<h2>快速复现</h2>
+<ul>
+  <li><code>git clone https://github.com/ShichaoHan/health-econ-llm-sim</code></li>
+  <li>设置 <code>KIMI_BASE_URL</code> / <code>KIMI_API_KEY</code>（任意 OpenAI 兼容端点）</li>
+  <li><code>python -m projects.p01_moral_hazard.run</code>（P01–P05 任一模块；LLM 决策磁盘缓存，支持断点续跑）</li>
+</ul>
+
+<footer>
+  韩士超 · 《卫生经济学研究》课程研究项目 · 2026 ·
+  智能体后端 kimi-k2.5 · 代码与文档以 MIT 风格开放于 GitHub
+</footer>
+</div>
+</body>
+</html>
